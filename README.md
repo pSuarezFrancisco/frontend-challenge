@@ -83,10 +83,7 @@ You can use any kind of framework or library. Just be prepared to tell us why :)
 ### Handover
 
 Please follow these instructions:
-
-- Fork this repo to obtain the working project for this challenge (https://github.com/YOUR_USERNAME/frontend-challenge)
-- You can now commit and push your changes to your personal repository.
-- After having finished, send us a link to your fork.
+- You can now commit and push your changes to this repo, you don't need to fork it. 
 
 ### Notes:
 
