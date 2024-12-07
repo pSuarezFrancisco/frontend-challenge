@@ -1,0 +1,29 @@
+@primary-color: #27435c;
+@button-color: #239fe6;
+@background-color: #f5f8fb;
+
+// Global styles
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: @background-color;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 95vw;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+
+  h1 {
+    color: @primary-color;
+  }
+}
+
+// Component-specific styles
+@import "../components/Form/Form.less";
+@import "../components/Results/Results.less";
