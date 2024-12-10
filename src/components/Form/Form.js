@@ -2,7 +2,17 @@ import React, { useReducer, useEffect } from "react";
 import Select from "react-select";
 import { useDispatch, useSelector } from "react-redux";
 import { selectCountryOptions } from "../../redux/slices/staticDataSlice";
-import { updateSelectedCountry } from "../../redux/slices/resultsSlice";
+import {
+  updateSelectedCountry,
+  selectDirectories,
+  updateCompanyInfo,
+} from "../../redux/slices/resultsSlice";
+import {
+  initiateSearch,
+  fetchDirectoryStatuses,
+} from "../../redux/thunks/statusReportThunks";
+import { openModal, closeModal } from "../../redux/slices/modalSlice";
+import LoadingModal from "../LoadingModal/LoadingModal";
 
 const initialState = {
   country: { value: "DE", label: "Germany" },
@@ -26,6 +36,7 @@ const Form = () => {
   const [state, dispatchLocal] = useReducer(formReducer, initialState);
   const reduxDispatch = useDispatch();
   const countryOptions = useSelector(selectCountryOptions);
+  const directories = useSelector(selectDirectories);
 
   useEffect(() => {
     // Update the selected country in the results state whenever it changes
@@ -41,22 +52,57 @@ const Form = () => {
     const { country, companyName, street, zip } = state;
 
     try {
-      // Dispatch POST /search to initiate the search
+      // Save company details in Redux for Phase 2
+      reduxDispatch(
+        updateCompanyInfo({
+          companyName: companyName.trim(),
+          street: street.trim(),
+          zip: zip.trim(),
+        })
+      );
+
+      // Debugging logs
+      console.log("Initiating search with form data:", {
+        country: country?.value,
+        name: companyName,
+        street,
+        zip,
+      });
+
+      // Dispatch POST /search (first endpoint)
       const result = await reduxDispatch(
         initiateSearch({
           country: country?.value,
-          name: companyName,
-          street,
-          zip,
+          name: companyName.trim(),
+          street: street.trim(),
+          zip: zip.trim(),
         })
       ).unwrap();
 
-      // Use id and token from the result to fetch directory status
-      reduxDispatch(
-        fetchDirectoryStatus({ id: result.id, token: result.token })
-      );
+      // Check if result contains valid ID and token
+      console.log("Search result received:", result);
+
+      if (result.id && result.token) {
+        // Show the loading modal
+        reduxDispatch(openModal());
+
+        // Dispatch the second endpoint (loop for directories)
+        await reduxDispatch(
+          fetchDirectoryStatuses({
+            id: result.id,
+            token: result.token,
+            directories: directories.map((dir) => dir.name),
+          })
+        );
+
+        // Hide the modal when all requests are completed
+        reduxDispatch(closeModal());
+      }
     } catch (error) {
       console.error("Error during search:", error);
+
+      // Ensure modal is hidden in case of any error
+      reduxDispatch(closeModal());
     }
   };
 
@@ -96,6 +142,7 @@ const Form = () => {
 
   return (
     <div className="header">
+      <LoadingModal />
       <form className="form" onSubmit={handleSubmit}>
         <div className="form-group">
           <label className="label">Country</label>

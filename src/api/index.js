@@ -20,12 +20,16 @@ const search = async (payload) => {
 };
 
 // Function for GET /search/{id}
-const getSearchResult = async (id, token) => {
-  const response = await fetch(`${BASE_URL}/search/${id}?token=${token}`, {
-    headers: HEADERS,
-  });
+const getSearchResult = async (id, token, directory, signal) => {
+  const response = await fetch(
+    `${BASE_URL}/search/${id}?token=${token}&directory=${directory}`,
+    {
+      headers: HEADERS,
+      signal,
+    }
+  );
   if (!response.ok) {
-    throw new Error("Failed to fetch directory status");
+    throw new Error(`Failed to fetch directory status for ${directory}`);
   }
   return response.json();
 };

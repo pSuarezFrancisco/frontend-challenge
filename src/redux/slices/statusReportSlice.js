@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import {
   initiateSearch,
-  fetchDirectoryStatus,
+  fetchDirectoryStatuses,
 } from "../thunks/statusReportThunks";
 
 const statusReportSlice = createSlice({
@@ -28,16 +28,16 @@ const statusReportSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
-      // Handle fetchDirectoryStatus (GET /search/{id})
-      .addCase(fetchDirectoryStatus.pending, (state) => {
+      // Handle fetchDirectoryStatuses (GET /search/{id} for multiple directories)
+      .addCase(fetchDirectoryStatuses.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchDirectoryStatus.fulfilled, (state, action) => {
+      .addCase(fetchDirectoryStatuses.fulfilled, (state, action) => {
         state.loading = false;
         state.directoryStatus = action.payload;
       })
-      .addCase(fetchDirectoryStatus.rejected, (state, action) => {
+      .addCase(fetchDirectoryStatuses.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       });

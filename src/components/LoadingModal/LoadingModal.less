@@ -1,0 +1,93 @@
+@primary-color: #27435c;
+
+.loading-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+  .loading-modal-content {
+    background-color: @primary-color;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 600px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+
+    .close-button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+
+      &:hover {
+        color: white;
+      }
+    }
+
+    h2 {
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      color: white;
+      margin-bottom: 2rem;
+    }
+
+    .carousel-wrapper {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      margin-bottom: 2rem;
+    }
+
+    .carousel {
+      display: flex;
+      gap: 1rem;
+      animation: scroll 10s linear infinite;
+
+      .carousel-logo {
+        border-radius: 4px;
+        width: 50px;
+        height: 50px;
+        flex-shrink: 0;
+      }
+    }
+
+    @keyframes scroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+    .progress-bar {
+      position: relative;
+      width: 100%;
+      height: 10px;
+      background-color: #f0f0f0;
+      border-radius: 5px;
+      overflow: hidden;
+
+      .progress-bar-fill {
+        height: 100%;
+        background-color: #239fe6;
+        transition: width 0.3s ease;
+      }
+    }
+  }
+}

@@ -1,5 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { search, getSearchResult } from "../../api";
+import { updateProgress, closeModal } from "../slices/modalSlice";
+import { storeDirectoryResult } from "../slices/resultsSlice";
 
 // Thunk for POST /search
 export const initiateSearch = createAsyncThunk(
@@ -18,15 +20,67 @@ export const initiateSearch = createAsyncThunk(
   }
 );
 
-// Thunk for GET /search/{id}
-export const fetchDirectoryStatus = createAsyncThunk(
-  "statusReport/fetchDirectoryStatus",
-  async ({ id, token }, { rejectWithValue }) => {
+// Thunk for multiple GET /search/{id}
+export const fetchDirectoryStatuses = createAsyncThunk(
+  "statusReport/fetchDirectoryStatuses",
+  async (
+    { id, token, directories },
+    { rejectWithValue, dispatch, getState }
+  ) => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
     try {
-      const data = await getSearchResult(id, token);
-      return data.response.result; // Return detailed results
+      const totalRequests = directories.length;
+      let completedRequests = 0;
+
+      const results = await Promise.all(
+        directories.map(async (directory) => {
+          let retries = 0;
+          while (retries <= 1) {
+            try {
+              if (getState().modal.canceled) {
+                throw new Error("Requests canceled by user");
+              }
+              const data = await getSearchResult(id, token, directory, signal);
+
+              // Dispatch result storage
+              dispatch(
+                storeDirectoryResult({
+                  directory,
+                  result: data.response.result,
+                })
+              );
+
+              // Update progress
+              completedRequests++;
+              dispatch(
+                updateProgress((completedRequests / totalRequests) * 100)
+              );
+              break; // Exit retry loop on success
+            } catch (error) {
+              if (retries < 1) {
+                retries++;
+              } else {
+                console.error(
+                  `Failed to fetch data for directory: ${directory}`,
+                  error
+                );
+                break; // Exit retry loop after max retries
+              }
+            }
+          }
+        })
+      );
+
+      dispatch(closeModal()); // Close modal after completion
+      return results;
     } catch (error) {
+      console.error("Error in fetching directory statuses", error);
+      dispatch(closeModal()); // Ensure modal is closed on error
       return rejectWithValue(error.message);
+    } finally {
+      controller.abort(); // Cleanup
     }
   }
 );

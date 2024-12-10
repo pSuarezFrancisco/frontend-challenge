@@ -23,29 +23,39 @@
   
       .logo-item {
         display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 100px; /* Adjust width to be consistent */
-        height: 100px; /* Adjust height to be consistent */
+        flex-direction: column; /* Stack logo and name */
+        align-items: center; /* Center logo and name */
+        max-width: 120px; /* Prevent excessive stretching */
+        padding: 0.5rem; /* Add padding for spacing */
         text-align: center;
-      }
+        overflow-wrap: break-word; /* Handle long names */
   
-      .logo {
-        max-width: 80px;
-        max-height: 80px;
-      }
+        .logo {
+          max-width: 32;
+          max-height: 32px;
+          margin-bottom: 0.5rem; /* Space between image and name */
+        }
   
-      .logo-placeholder {
-        width: 80px;
-        height: 80px;
-        background-color: @background-color;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 0.9rem;
-        color: @primary-color;
-        border: 1px dashed @primary-color;
-        border-radius: 4px;
+        .logo-placeholder {
+          width: 32px;
+          height: 32px;
+          background-color: @background-color;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-size: 0.9rem;
+          color: @primary-color;
+          border: 1px dashed @primary-color;
+          border-radius: 4px;
+        }
+  
+        .directory-name {
+          font-size: 0.8rem;
+          font-weight: 600;
+          color: @primary-color;
+          text-align: center;
+          margin: 0
+        }
       }
     }
   }
