@@ -18,6 +18,7 @@ const ResultsTable = ({ directoryResults }) => {
   return (
     <div className="results-table">
       <h2 className="results-table-title">Results</h2>
+      <p>Your online business listing visibility</p>
       <table>
         <thead>
           <tr>
