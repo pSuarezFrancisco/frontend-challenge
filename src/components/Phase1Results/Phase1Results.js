@@ -35,9 +35,9 @@ const Phase1Results = () => {
           Select a country to see available directories.
         </p>
       ) : (
-        <div className="logos-grid">
+        <ul className="logos-grid">
           {formattedDirectories.map((directory) => (
-            <div className="logo-item" key={directory.name}>
+            <li className="logo-item" key={directory.name}>
               {directory.logo ? (
                 <img
                   src={directory.logo}
@@ -50,9 +50,9 @@ const Phase1Results = () => {
                 </div>
               )}
               <p className="directory-name">{directory.formattedName}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   );
