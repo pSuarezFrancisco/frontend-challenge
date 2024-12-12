@@ -1,19 +1,40 @@
-import React from "react";
+import React, { useMemo } from "react";
+import directoryLogos from "../../data/directory_logos.json"; // Import directory logos
 
 const ResultsTable = ({ directoryResults }) => {
-  const rows = Object.entries(directoryResults).map(([directory, result]) => ({
-    directory,
-    businessInfo: result.name || "Listing not found",
-    hours: Array.isArray(result.openingHours)
-      ? result.openingHours
-          .map(
-            (hour) =>
-              `${hour.dayOfWeek}: ${hour.from1 || "N/A"} - ${hour.to1 || "N/A"}`
-          )
-          .join(", ") // Format the opening hours array into a readable string
-      : "N/A",
-    photos: result.photos ? `${result.photos.length} photos` : "N/A",
-  }));
+  const statusIcon = (status) => {
+    if (status === "PRESENT") return "✔️"; // Online
+    if (status === "MISSING") return "❌"; // Missing
+    if (status === "NOT_APPLICABLE") return "➖"; // Not applicable
+    return ""; // Default for any other status
+  };
+
+  const rows = useMemo(() => {
+    const statusIcon = (status) => {
+      if (status === "PRESENT") return "✔️"; // Online
+      if (status === "MISSING") return "❌"; // Missing
+      if (status === "NOT_APPLICABLE") return "➖"; // Not applicable
+      return ""; // Default for any other status
+    };
+
+    return Object.entries(directoryResults).map(([directory, result]) => {
+      const isListingNotFound =
+        !result.name && !result.streetAndNo && !result.phone && !result.website;
+
+      return {
+        directory,
+        logo:
+          directoryLogos[result.directoryType?.replace(/\s+/g, "_")] || null,
+        listingUrl: result.listingUrl || null,
+        name: result.name || null,
+        streetAndNo: result.streetAndNo || null,
+        phone: result.phone || null,
+        website: result.website || null,
+        hours: isListingNotFound ? "" : statusIcon(result.openingHoursStatus),
+        photos: isListingNotFound ? "" : statusIcon(result.photosStatus),
+      };
+    });
+  }, [directoryResults]);
 
   return (
     <div className="results-table">
@@ -31,13 +52,55 @@ const ResultsTable = ({ directoryResults }) => {
         <tbody>
           {rows.map((row) => (
             <tr key={row.directory}>
-              <td className="directory-cell">{row.directory}</td>
-              <td
-                className={`business-info-cell ${
-                  row.businessInfo === "Listing not found" ? "error-cell" : ""
-                }`}
-              >
-                {row.businessInfo}
+              <td className="directory-cell">
+                {row.logo && (
+                  <img
+                    src={row.logo}
+                    alt={`${row.directory} logo`}
+                    className="directory-logo"
+                  />
+                )}
+                {row.listingUrl ? (
+                  <a
+                    href={row.listingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="directory-name-link"
+                  >
+                    {row.directory}
+                  </a>
+                ) : (
+                  <span className="directory-name">{row.directory}</span>
+                )}
+              </td>
+              <td className="business-info-cell">
+                {row.name || row.streetAndNo || row.phone || row.website ? (
+                  <>
+                    {row.name && (
+                      <div className="business-info-name">{row.name}</div>
+                    )}
+                    {row.streetAndNo && (
+                      <div className="business-info-address">
+                        {row.streetAndNo}
+                      </div>
+                    )}
+                    {row.phone && (
+                      <div className="business-info-phone">{row.phone}</div>
+                    )}
+                    {row.website && (
+                      <a
+                        href={row.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="business-info-website"
+                      >
+                        {row.website}
+                      </a>
+                    )}
+                  </>
+                ) : (
+                  <div className="error-cell">Listing not found</div>
+                )}
               </td>
               <td className="hours-cell">{row.hours}</td>
               <td className="photos-cell">{row.photos}</td>

@@ -1,4 +1,4 @@
-import React, { useReducer, useEffect } from "react";
+import React, { useReducer, useEffect, useState } from "react";
 import Select from "react-select";
 import { useDispatch, useSelector } from "react-redux";
 import { selectCountryOptions } from "../../redux/slices/staticDataSlice";
@@ -36,6 +36,7 @@ const formReducer = (state, action) => {
 
 const Form = () => {
   const [state, dispatchLocal] = useReducer(formReducer, initialState);
+  const [isLoading, setIsLoading] = useState(false);
   const reduxDispatch = useDispatch();
   const countryOptions = useSelector(selectCountryOptions);
   const directories = useSelector(selectDirectories);
@@ -56,8 +57,8 @@ const Form = () => {
     e.preventDefault();
     const { country, companyName, street, zip } = state;
 
+    setIsLoading(true); // Show spinner
     try {
-      // Save company details in Redux for Phase 2
       reduxDispatch(
         updateCompanyInfo({
           companyName: companyName.trim(),
@@ -65,19 +66,8 @@ const Form = () => {
           zip: zip.trim(),
         })
       );
-
-      // Clear previous results before initiating a new search
       reduxDispatch(clearDirectoryResults());
 
-      // Debugging logs
-      console.log("Initiating search with form data:", {
-        country: country?.value,
-        name: companyName,
-        street,
-        zip,
-      });
-
-      // Dispatch POST /search (first endpoint)
       const result = await reduxDispatch(
         initiateSearch({
           country: country?.value,
@@ -87,14 +77,8 @@ const Form = () => {
         })
       ).unwrap();
 
-      // Check if result contains valid ID and token
-      console.log("Search result received:", result);
-
       if (result.id && result.token) {
-        // Show the loading modal
         reduxDispatch(openModal());
-
-        // Dispatch the second endpoint (loop for directories)
         await reduxDispatch(
           fetchDirectoryStatuses({
             id: result.id,
@@ -102,18 +86,14 @@ const Form = () => {
             directories: directories.map((dir) => dir.name),
           })
         );
-
-        // Close the modal when all requests are completed
         reduxDispatch(closeModal());
-
-        // Switch to Phase 2 after successful data fetching
         reduxDispatch(switchToPhase2());
       }
     } catch (error) {
       console.error("Error during search:", error);
-
-      // Ensure modal is hidden in case of any error
       reduxDispatch(closeModal());
+    } finally {
+      setIsLoading(false); // Hide spinner
     }
   };
 
@@ -127,7 +107,6 @@ const Form = () => {
       boxShadow: "none",
       height: "30px",
       minHeight: "30px",
-      width: "200px",
     }),
     singleValue: (base) => ({
       ...base,
@@ -155,7 +134,7 @@ const Form = () => {
     <div className="header">
       <LoadingModal />
       <form className="form" onSubmit={handleSubmit}>
-        <div className="form-group">
+        <div className="country-wrapper">
           <label className="label">Country</label>
           <Select
             className="dropdown"
@@ -166,7 +145,7 @@ const Form = () => {
             styles={customStyles}
           />
         </div>
-        <div className="form-group">
+        <div className="large-wrapper">
           <label className="label">Company Name</label>
           <input
             className="input"
@@ -177,7 +156,7 @@ const Form = () => {
             required
           />
         </div>
-        <div className="form-group">
+        <div className="large-wrapper">
           <label className="label">Street and Number</label>
           <input
             className="input"
@@ -188,7 +167,7 @@ const Form = () => {
             required
           />
         </div>
-        <div className="form-group">
+        <div className="small-wrapper">
           <label className="label">ZIP/Postcode</label>
           <input
             className="input"
@@ -199,9 +178,9 @@ const Form = () => {
             required
           />
         </div>
-        <div className="button-group">
-          <button className="button" type="submit">
-            CHECK NOW
+        <div className="button-wrapper">
+          <button className="button" type="submit" disabled={isLoading}>
+            {isLoading ? <span className="spinner"></span> : "CHECK NOW"}
           </button>
         </div>
       </form>

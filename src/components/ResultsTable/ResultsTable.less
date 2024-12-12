@@ -1,66 +1,112 @@
 .results-table {
-    margin: 2rem auto;
+  margin: 2rem auto;
+  width: 100%;
+  max-width: 800px;
+
+  .results-table-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  table {
     width: 100%;
-    max-width: 800px;
-  
-    .results-table-title {
-      font-size: 1.5rem;
-      font-weight: bold;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-  
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-  
-      thead {
-        background-color: #244057;
-  
-        th {
-          padding: 1rem;
-          text-align: left;
-          font-size: 1rem;
-          font-weight: 500;
-          border-bottom: 2px solid #ddd;
-          color: white
-        }
+    border-collapse: collapse;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+
+    thead {
+      background-color: #244057;
+
+      th {
+        padding: 1rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 500;
+        border-bottom: 2px solid #ddd;
+        color: white;
       }
-  
-      tbody {
-        tr {
-          background-color: #d7e8f6;
-          &:nth-child(even) {
-            background-color: #f1f1f1;
-          }
-  
-          td {
-            padding: 1rem;
-            border-bottom: 1px solid #ddd;
-            font-size: 0.9rem;
-            word-wrap: break-word;
-  
-            &.directory-cell {
-              font-weight: bold;
+    }
+
+    tbody {
+      tr {
+        background-color: #d7e8f6;
+
+        &:nth-child(even) {
+          background-color: #f1f1f1;
+        }
+
+        td {
+          padding: 1rem;
+          border-bottom: 1px solid #ddd;
+          font-size: 0.9rem;
+          word-wrap: break-word;
+          text-align: center;
+
+          &.directory-cell {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+
+            .directory-logo {
+              width: 40px;
+              height: auto;
+              margin-bottom: 0.5rem;
             }
-  
-            &.business-info-cell {
-              color: #555;
-  
-              &.error-cell {
-                color: red;
-                font-style: italic;
+
+            .directory-name-link {
+              color: #239fe6;
+              text-decoration: none;
+
+              &:hover {
+                text-decoration: underline;
               }
             }
-  
-            &.hours-cell,
-            &.photos-cell {
-              text-align: center;
+
+            .directory-name {
+              color: #555;
             }
+          }
+
+          &.business-info-cell {
+            text-align: left;
+
+            .business-info-name {
+              font-weight: bold;
+              color: red;
+            }
+
+            .business-info-address,
+            .business-info-phone,
+            .business-info-website {
+              margin: 2px 0;
+              color: #333;
+            }
+
+            .business-info-website {
+              color: #239fe6;
+              text-decoration: none;
+
+              &:hover {
+                text-decoration: underline;
+              }
+            }
+
+            .error-cell {
+              color: red;
+              font-style: italic;
+            }
+          }
+
+          &.hours-cell,
+          &.photos-cell {
+            text-align: center;
+            font-size: 1.2rem; // Adjusted for visibility
           }
         }
       }
     }
   }
-  
+}

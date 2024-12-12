@@ -35,9 +35,19 @@ const TitleSection = () => {
 
           <div className="action-links">
             <a href="#" className="link-button">
+              <img
+                src="https://static-prod.uberall.com/assets/statusCheck/share.svg"
+                alt="Share"
+                className="icon"
+              />
               Share Result
             </a>
             <a href="#" className="link-button">
+              <img
+                src="https://static-prod.uberall.com/assets/statusCheck/download.svg"
+                alt="Export"
+                className="icon"
+              />
               Export as PDF
             </a>
           </div>

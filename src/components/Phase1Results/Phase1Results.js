@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import { useSelector } from "react-redux";
+import { useTransition, animated } from "@react-spring/web";
 import {
   selectDirectories,
   selectError,
@@ -26,6 +27,13 @@ const Phase1Results = () => {
     [directories]
   );
 
+  // Define React Spring transitions
+  const transitions = useTransition(formattedDirectories, {
+    from: { opacity: 0, transform: "scale(0)" },
+    enter: { opacity: 1, transform: "scale(1)" },
+    keys: (directory) => directory.name, // Use a unique key for each directory
+  });
+
   return (
     <div className="results">
       {error ? (
@@ -35,9 +43,13 @@ const Phase1Results = () => {
           Select a country to see available directories.
         </p>
       ) : (
-        <ul className="logos-grid">
-          {formattedDirectories.map((directory) => (
-            <li className="logo-item" key={directory.name}>
+        <div className="logos-grid">
+          {transitions((style, directory) => (
+            <animated.div
+              className="logo-item"
+              style={style}
+              key={directory.name}
+            >
               {directory.logo ? (
                 <img
                   src={directory.logo}
@@ -50,9 +62,9 @@ const Phase1Results = () => {
                 </div>
               )}
               <p className="directory-name">{directory.formattedName}</p>
-            </li>
+            </animated.div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

@@ -1,60 +1,115 @@
 .header {
-    background-color: @primary-color;
-    color: white;
-    padding: 1.5rem;
-    border-radius: 8px;
-    margin-bottom: 2rem;
-  
-    .form {
+  background-color: @primary-color;
+  color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1rem;
+    margin: 10px auto;
+    max-width: 900px;
+
+    .country-wrapper,
+    .large-wrapper,
+    .small-wrapper,
+    .button-wrapper {
       display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 1rem;
-  
-      .form-group {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        width: 200px;
-        padding: 0;
-  
-        .label {
-          display: block;
-          margin-bottom: 0.3rem;
-          font-size: 12px;
-          font-weight: bold;
-          color: white;
-          text-align: left;
-        }
-  
-        .input {
-          border: none;
-          border-radius: 4px;
-          width: 100%;
-          height: 30px;
-          box-sizing: border-box;
-        }
-      }
-  
-      .button {
-        height: 30px;
-        padding: 0 1.5rem;
-        background-color: @button-color;
+      flex-direction: column;
+      align-items: flex-start;
+      box-sizing: border-box;
+
+      // Default styles for small viewports
+      width: 100%;
+      max-width: 100%;
+
+      .label {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-size: 12px;
+        font-weight: bold;
         color: white;
+      }
+
+      .input,
+      .dropdown,
+      .button {
+        width: 100%;
         border: none;
         border-radius: 4px;
+        height: 30px;
+        box-sizing: border-box;
+      }
+    }
+
+    .button-wrapper {
+      .button {
+        background-color: @button-color;
+        color: white;
         cursor: pointer;
         font-weight: bold;
-  
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
         &:hover {
           background-color: darken(@button-color, 10%);
         }
-  
+
         &:focus {
           outline: 2px solid lighten(@button-color, 20%);
         }
+
+        &:disabled {
+          background-color: lighten(@button-color, 30%);
+          cursor: not-allowed;
+        }
+
+        .spinner {
+          border: 3px solid rgba(255, 255, 255, 0.3);
+          border-top: 3px solid white;
+          border-radius: 50%;
+          width: 14px;
+          height: 14px;
+          animation: spin 0.8s linear infinite;
+        }
+      }
+    }
+
+    // Specific widths for larger viewports
+    @media (min-width: 768px) {
+      .country-wrapper {
+        width: 20%;
+        max-width: 20%;
+      }
+
+      .large-wrapper {
+        width: 24%;
+        max-width: 24%;
+      }
+
+      .small-wrapper {
+        width: 9%;
+        max-width: 9%;
+      }
+
+      .button-wrapper {
+        width: 15%;
+        max-width: 15%;
       }
     }
   }
-  
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
