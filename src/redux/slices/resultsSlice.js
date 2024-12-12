@@ -16,6 +16,7 @@ const resultsSlice = createSlice({
   reducers: {
     updateSelectedCountry: (state, action) => {
       const country = action.payload;
+
       if (countriesAndDirectories[country]) {
         state.selectedCountry = country;
         state.directories = countriesAndDirectories[country].map(
@@ -25,7 +26,7 @@ const resultsSlice = createSlice({
           })
         );
         state.error = null; // Reset error if the country has valid directories
-        state.directoryResults = {}; // Reset results for a new country
+        // Keep directory results intact unless explicitly cleared
       } else {
         state.selectedCountry = country;
         state.directories = [];
@@ -39,6 +40,9 @@ const resultsSlice = createSlice({
     updateCompanyInfo: (state, action) => {
       state.companyInfo = action.payload; // Update company information
     },
+    clearDirectoryResults: (state) => {
+      state.directoryResults = {}; // Explicitly clear directory results
+    },
   },
 });
 
@@ -46,6 +50,7 @@ export const {
   updateSelectedCountry,
   storeDirectoryResult,
   updateCompanyInfo,
+  clearDirectoryResults,
 } = resultsSlice.actions;
 
 export const selectSelectedCountry = (state) => state.results.selectedCountry;

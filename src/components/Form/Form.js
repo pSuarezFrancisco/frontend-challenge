@@ -6,12 +6,14 @@ import {
   updateSelectedCountry,
   selectDirectories,
   updateCompanyInfo,
+  clearDirectoryResults,
 } from "../../redux/slices/resultsSlice";
 import {
   initiateSearch,
   fetchDirectoryStatuses,
 } from "../../redux/thunks/statusReportThunks";
 import { openModal, closeModal } from "../../redux/slices/modalSlice";
+import { selectPhase, switchToPhase2 } from "../../redux/slices/phaseSlice";
 import LoadingModal from "../LoadingModal/LoadingModal";
 
 const initialState = {
@@ -37,11 +39,14 @@ const Form = () => {
   const reduxDispatch = useDispatch();
   const countryOptions = useSelector(selectCountryOptions);
   const directories = useSelector(selectDirectories);
+  const phase = useSelector(selectPhase);
 
   useEffect(() => {
-    // Update the selected country in the results state whenever it changes
-    reduxDispatch(updateSelectedCountry(state.country.value));
-  }, [state.country, reduxDispatch]);
+    if (phase === "PHASE_1") {
+      // Update the selected country only in Phase 1
+      reduxDispatch(updateSelectedCountry(state.country.value));
+    }
+  }, [state.country, reduxDispatch, phase]);
 
   const handleChange = (field, value) => {
     dispatchLocal({ type: "SET_FIELD", field, value });
@@ -60,6 +65,9 @@ const Form = () => {
           zip: zip.trim(),
         })
       );
+
+      // Clear previous results before initiating a new search
+      reduxDispatch(clearDirectoryResults());
 
       // Debugging logs
       console.log("Initiating search with form data:", {
@@ -95,8 +103,11 @@ const Form = () => {
           })
         );
 
-        // Hide the modal when all requests are completed
+        // Close the modal when all requests are completed
         reduxDispatch(closeModal());
+
+        // Switch to Phase 2 after successful data fetching
+        reduxDispatch(switchToPhase2());
       }
     } catch (error) {
       console.error("Error during search:", error);
