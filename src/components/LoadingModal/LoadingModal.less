@@ -22,6 +22,13 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     position: relative;
 
+    .animated-title {
+      display: inline-block;
+      font-size: 1.5rem;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
     .close-button {
       position: absolute;
       top: 10px;
@@ -30,9 +37,11 @@
       border: none;
       font-size: 1.5rem;
       cursor: pointer;
+      transition: transform 0.3s ease, color 0.3s ease;
 
       &:hover {
         color: white;
+        transform: rotate(-90deg);
       }
     }
 

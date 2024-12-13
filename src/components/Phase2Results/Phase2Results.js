@@ -27,10 +27,8 @@ const Phase2Results = () => {
     };
 
     Object.values(directoryResults).forEach((result) => {
-      if (result.syncStatus === "NOT_FOUND") {
+      if (result.listingId === null) {
         counts.Missing++;
-      } else if (result.syncStatus === "FOUND") {
-        counts.Correct++;
       } else {
         counts.Incorrect++;
       }

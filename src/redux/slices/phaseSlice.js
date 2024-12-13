@@ -11,7 +11,7 @@ const phaseSlice = createSlice({
   reducers: {
     switchToPhase2(state) {
       state.phase = "PHASE_2";
-      state.isFormVisible = false; // Hide form by default in Phase 2
+      state.isFormVisible = false;
     },
     toggleFormVisibility(state) {
       state.isFormVisible = !state.isFormVisible;

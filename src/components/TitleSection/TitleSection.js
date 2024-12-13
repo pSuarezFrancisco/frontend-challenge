@@ -10,7 +10,7 @@ import { selectCompanyInfo } from "../../redux/slices/resultsSlice";
 const TitleSection = () => {
   const phase = useSelector(selectPhase);
   const isFormVisible = useSelector(selectIsFormVisible);
-  const companyInfo = useSelector(selectCompanyInfo); // Fetch saved company info
+  const companyInfo = useSelector(selectCompanyInfo);
   const dispatch = useDispatch();
 
   const handleToggleForm = () => {

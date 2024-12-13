@@ -93,7 +93,7 @@ const Form = () => {
       console.error("Error during search:", error);
       reduxDispatch(closeModal());
     } finally {
-      setIsLoading(false); // Hide spinner
+      setIsLoading(false);
     }
   };
 
